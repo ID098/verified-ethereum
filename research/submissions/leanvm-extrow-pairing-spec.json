@@ -1,0 +1,46 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark"
+    },
+    "contributions": "Candidate selected after dated novelty and anti-duplicate checks; proof and submission package drafted by Muse Spark via Muse. Fork creation via the GitHub API was refused for the stored token (403), so no branch was pushed in this session; the package is prepared locally for the account owner to fork and open the PR.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x1DD6934955f7f6A3B6f5Da32E77e685B230c579a"
+  },
+  "claim": "Over leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48, for every word row l : List K: (1) (extRow l).length = l.length / 2; (2) extRow (c0 :: c1 :: rest) = E.ofLimbs c0 c1 :: extRow rest; (3) if l1.length % 2 = 0 then extRow (l1 ++ l2) = extRow l1 ++ extRow l2; (4) if l.length % 2 = 0 then extRow (l ++ [c]) = extRow l, the trailing odd word is dropped; (5) extRow l = [] iff l.length <= 1.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/leanvm-extrow-pairing-spec.json",
+    "kind": "formal",
+    "reproduce": "Open the PR against MuncleUscles/verified-ethereum:research and run the hosted 6-checker preflight (Open-Mathematics-Check) on the head commit; locally, validate both JSON files parse and stay within the size limits, then pnp check research/submissions/leanvm-extrow-pairing-spec.json with tools at the current protocol pin."
+  },
+  "kind": "lemma",
+  "limitations": "List specification only: this result specifies how extRow regroups a word row into E lanes. It does not prove that any WHIR level feeds extRow a correctly sized row, nor that E.ofLimbs encodes the intended field element.",
+  "novelty": "Novelty check dated 2026-12-13: GitHub code search in MuncleUscles/verified-ethereum returned 0 hits for extRow (query: extRow repo:MuncleUscles/verified-ethereum), and no existing submission slug mentions extrow among the 531 submissions on research. Open-PR search the same day found one open PR mentioning extRow (#210, a Rust verify_whir refinement) which does not specify extRow itself. The pinned upstream defines extRow at formal/Statement/Verifier/Whir.lean lines 67-69. This dated search is evidence, not a claim that all related literature or unpublished work has been exhausted.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Verifier/Whir.lean#L67-L69",
+      "relationship": "Pinned upstream definition of extRow: a deeper level's leaf words regrouped into the E values they encode, two per lane, trailing odd word dropped. The artifact uses this definition directly and specifies its length, pairing, even-prefix splitting, trailing-odd dropping, and empty case."
+    }
+  ],
+  "problem": "verified-ethereum",
+  "provenance": {
+    "discovery_basis": "Candidate facts gathered 2026-12-13: GitHub code search in MuncleUscles/verified-ethereum returned 0 hits for extRow; no submission slug mentions extrow; the only open PR mentioning extRow (#210) refines Rust verify_whir and does not specify extRow. Nearby functions were rejected the same day because open PRs already claim them (log2Strict #725, ringCoefficients/frobenius8 #1165/#1169, takeBytes readers #1083/#1224, subspaceRoots #1086, novelBasis #852). Upstream leanVM is pinned at b813e6792f81be77b6b6bef8baae539a0426fe48, extRow at formal/Statement/Verifier/Whir.lean lines 67-69. Proof drafted by Muse Spark via Muse; fork creation via API was refused (403), so the package awaits the account owner's fork and PR.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission and supplies extRow in formal/Statement/Verifier/Whir.lean lines 67-69.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/Verifier/Whir.lean#L67-L69",
+        "relationship": "The theorem uses the pinned extRow definition directly. It formalizes the exact halving of the row length, the head pairing as E.ofLimbs, even-prefix append splitting, trailing-odd dropping, and the empty-row characterization.",
+        "title": "Pinned leanVM verifier word-row regrouping definition extRow"
+      }
+    ]
+  },
+  "research_direction": "Pinned leanVM verifier conformance: extRow exact word-pairing specification.",
+  "schema_version": 3,
+  "title": "leanVM extRow pairs words exactly: length l/2, even prefixes split, trailing odd word dropped"
+}
