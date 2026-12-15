@@ -1,0 +1,58 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark"
+    },
+    "contributions": "Concept selected 2026-12-15 by census-first scouting (627 submissions) after PR #1755 was credited; census/open-PR/code-search re-checked the same day. Statement, proof, and package drafted by Muse Spark via Muse; the account owner opens the PR and posts every upstream trigger.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x1DD6934955f7f6A3B6f5Da32E77e685B230c579a"
+  },
+  "claim": "Over leanVM@b813e679, the honest producer plan fills every declared slot iff the relation's coverage clauses hold: for both XMSS and SPHINCS, every declared index lies in coveragePlan's directSlots ++ childSlots.flatten (the exact plan honestPushes runs, raw claims first then children's) if and only if declared claims are a List.Subperm of the holder pool (raw signature claims ++ children's declared claims) — precisely the two Subperm clauses of SignatureClaimsHeld. Corollaries: NodeRelation forces all slots filled, and filled slots plus both signature-verification clauses give SignatureClaimsHeld. The counting invariant is exact: filled slots carrying x number min (declared.count x) (holders.count x).",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/leanvm-coverage-plan-subperm-iff.json",
+    "kind": "formal",
+    "reproduce": "Open the PR against MuncleUscles/verified-ethereum:research and run the hosted preflight (Open-Mathematics-Check) on the head commit; locally, validate both JSON files parse and stay within size limits, then pnp check the submission with tools at the current protocol pin."
+  },
+  "kind": "lemma",
+  "limitations": "Statement-layer producer/relation bridge only. The iff covers the two Subperm clauses of SignatureClaimsHeld, not its signature-verification clauses (bridged by corollaries, not proved). It does not prove the Rust coverage.rs planner, consumer guest acceptance of the push stream, or NodeRelation soundness. Upstream's proof layer (LeanVM.Guest.Coverage/Plan.lean, not imported) already proves the forward direction for its duplicate coveragePlan constants; what is added here is the iff for the actual Statement-layer plan honestPushes runs, in particular filled slots forcing Subperm, which neither that file nor credited leanvm-coverage-plan-exact states.",
+  "novelty": "Re-checked 2026-12-15 ~14:40 WIB, same day as selection. Census: research head d22f5b2095ae630fb7e7b172d52ad976bfd126bf, 627 submissions/588 artifacts, unchanged from that morning's scout; coverage slugs only 4 (coverage-table-rust-refinement, leanvm-coverage-plan-exact, leanvm-guest-coverage, leanvm-whir-terminal-query-coverage), signatureclaimsheld slugs 0, tree paths containing coverageplan 0. Open PRs (1,248): coveragePlan total 0; SignatureClaimsHeld total 3 (#2142 multiplicity census without planner, #1909, #2280 — all coveragePlan 0 in body); honestPushes total 4 (#908/#1476/#2687/#1306, none mentioning coveragePlan or SignatureClaimsHeld); nearest coverage PR #2200 (slot bijection walk) mentions none of the three names. Code search coveragePlan and SignatureClaimsHeld both total_count 0. Credited leanvm-coverage-plan-exact proves slot exactness with 0 occurrences of Subperm/SignatureClaimsHeld/NodeRelation/honestPushes and limitations disclaiming NodeRelation; credited leanvm-guest-coverage is a consumer-side transcription mentioning none of these names. No record states the producer-plan iff against the Subperm clauses.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanVmGuest.lean#L189-L195",
+      "relationship": "Pinned SignatureClaimsHeld: two verification clauses plus the two Subperm coverage clauses over raw ++ children holder pools. The headline iff is against exactly those Subperm clauses; verification is bridged by corollaries."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanVmGuestProver.lean#L147-L151",
+      "relationship": "Pinned coveragePlan/takeSlots producer definition and its use in honestPushes (lines 466-493): raw claims take declared slots first, then children's, overflow to duplicates. The theorem is about this actual plan, in the same raw-then-children order as the holder pool."
+    },
+    {
+      "reference": "research/artifacts/leanvm-coverage-plan-exact.json",
+      "relationship": "Credited slot exactness for coveragePlan (distinct slots, table, duplicates, bounds) with no Subperm/SignatureClaimsHeld content and limitations disclaiming NodeRelation. This submission adds the per-value counting invariant min (declared.count x) (holders.count x) and the iff against the relation clauses — not a restatement of exactness."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/lean_vm/LeanVM/Guest/B1/Main/Plan.lean#L374-L387",
+      "relationship": "Upstream proof-layer plan_cover proves the forward direction (counts covered implies table filled) for duplicate LeanVM.Guest.Coverage constants, not imported here. This bundle states the iff, including filled forcing Subperm, for the Statement-layer Prover.coveragePlan honestPushes actually runs."
+    }
+  ],
+  "problem": "verified-ethereum",
+  "provenance": {
+    "discovery_basis": "Census-first scouting 2026-12-15 after PR #1755 (NodeRelation batch envelope) was credited 150 points: 627 research submissions mapped, transcript/wire/WHIR saturated, coveragePlan iff Subperm clauses identified as a producer/consumer/relation gap. Same-day re-check at head d22f5b20 (627/588 unchanged), open-PR queries coveragePlan/SignatureClaimsHeld/honestPushes/coverage, and code search found no claim. Nearest credited artifacts read in full and differentiated; upstream proof-layer forward direction disclosed in limitations/prior_art. Proof drafted by Muse Spark via Muse from pinned Statement definitions, importing Statement.LeanVmGuestProver.",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission and supplies SignatureClaimsHeld/NodeRelation and coveragePlan/honestPushes in the Statement layer.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanVmGuestProver.lean#L147-L151",
+        "relationship": "The theorem connects the pinned producer plan honestPushes runs to the pinned relation coverage clauses, proving the two independent Statement-layer definitions coincide.",
+        "title": "Pinned leanVM coveragePlan producer and SignatureClaimsHeld relation"
+      }
+    ]
+  },
+  "research_direction": "Recursive aggregation composition: honest coverage plan iff SignatureClaimsHeld Subperm clauses.",
+  "schema_version": 3,
+  "title": "leanVM honest coverage plan fills every declared slot iff SignatureClaimsHeld Subperm clauses hold"
+}
